@@ -4,102 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLauncher — лаунчер Minecraft, скачать</title>
-<meta name="description" content="Скачать CLauncher, лаунчер Minecraft для Windows и Linux: установщик и портативные версии.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<meta name="description" content="Скачать CLauncher, лаунчер Minecraft для Windows и Linux.">
+<meta name="theme-color" content="#07040f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2307040f%22/><path d=%22M21 10a8 8 0 100 12%22 fill=%22none%22 stroke=%22%2319f4ff%22 stroke-width=%224%22 stroke-linecap=%22round%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef1f5; --surface:#ffffff; --ink:#14213d; --muted:#5b6679; --line:#d5dbe5;
-  --accent:#2f5bea; --accent-ink:#ffffff; --mark:#dfe7ff;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#10151f; --surface:#171e2c; --ink:#e8ecf5; --muted:#99a3b8; --line:#2a3447;
-    --accent:#6f8cff; --accent-ink:#0b1020; --mark:#222f55; color-scheme: dark;
-  }
+  --bg:#07040f; --ink:#f1eaff; --muted:#a79cc9;
+  --pink:#ff2bd6; --cyan:#19f4ff; --violet:#8a3dff;
+  --orb:"Orbitron","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{height:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font:400 17px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-main{max-width:760px; margin:0 auto; padding:72px 24px 48px}
-h1{font-size:clamp(56px,13vw,112px); line-height:.95; font-weight:800; letter-spacing:-.04em; margin:0 0 20px}
-.lead{font-size:20px; color:var(--muted); max-width:34ch; margin:0 0 56px}
-h2{font-size:20px; margin:0 0 16px}
-.list{display:flex; flex-direction:column; gap:12px}
-.row{
-  display:grid; grid-template-columns:1fr auto; gap:8px 20px; align-items:center;
-  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
-}
-.row.rec{border-color:var(--accent); box-shadow:0 0 0 3px var(--mark)}
-.name{font-weight:700; font-size:18px}
-.badge{font-size:13px; font-weight:500; background:var(--mark); color:var(--ink); padding:2px 10px; border-radius:99px; margin-left:8px; vertical-align:2px}
-.meta{grid-column:1; color:var(--muted); font-size:15px}
-.meta code{font:inherit; font-size:14px; word-break:break-all}
-.btn{
-  grid-column:2; grid-row:1 / span 2; text-decoration:none; font-weight:700;
-  background:var(--accent); color:var(--accent-ink); padding:12px 22px; border-radius:10px; white-space:nowrap;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
-.note{margin:40px 0 0; color:var(--muted); font-size:15px}
-.note a{color:var(--ink)}
-footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
-@media (max-width:560px){
-  main{padding-top:48px}
-  .row{grid-template-columns:1fr}
-  .btn{grid-column:1; grid-row:auto; text-align:center}
-}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.glow{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.g1{width:520px;height:520px;left:-160px;top:-120px;background:rgba(138,61,255,.45)}
+.g2{width:480px;height:480px;right:-140px;top:12%;background:rgba(255,43,214,.28)}
+.g3{width:420px;height:420px;left:30%;bottom:-200px;background:rgba(25,244,255,.2)}
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:46vh;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(138,61,255,.55) 2px,transparent 2px) 0 0/80px 80px,linear-gradient(90deg,rgba(138,61,255,.55) 2px,transparent 2px) 0 0/80px 80px;
+  transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;animation:run 3s linear infinite;
+  -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+@keyframes run{to{background-position:0 80px,0 0}}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(96px,15vh,140px) 24px 40px;min-height:100svh;display:flex;flex-direction:column}
+.tag{align-self:flex-start;font:500 12px/1 var(--orb);letter-spacing:.22em;color:var(--cyan);border:1px solid rgba(25,244,255,.5);padding:10px 14px;border-radius:99px;box-shadow:0 0 14px rgba(25,244,255,.35),inset 0 0 12px rgba(25,244,255,.15);text-shadow:0 0 8px var(--cyan);margin-bottom:30px}
+h1{font:900 clamp(44px,12.5vw,128px)/1 var(--orb);margin:0 0 22px;letter-spacing:-.01em;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 22px var(--pink),0 0 48px var(--pink),0 0 90px var(--violet);animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.lead{font-size:clamp(18px,2.4vw,22px);color:#cfc5ee;max-width:30ch;margin:0 0 44px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:640px}
+.os{position:relative;display:flex;align-items:center;gap:18px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;
+  background:rgba(20,10,40,.6);border:2px solid var(--c);border-radius:18px;padding:22px 24px;
+  box-shadow:0 0 18px var(--cg),inset 0 0 22px var(--cg);backdrop-filter:blur(6px);transition:transform .15s,box-shadow .2s,background .2s}
+.os:hover{transform:translateY(-4px);background:rgba(34,16,64,.75);box-shadow:0 0 34px var(--c),inset 0 0 30px var(--cg)}
+.os:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.os[data-os=win]{--c:var(--cyan);--cg:rgba(25,244,255,.28)}
+.os[data-os=linux]{--c:var(--pink);--cg:rgba(255,43,214,.28)}
+.os svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px var(--c))}
+.os b{display:block;font:700 24px/1.1 var(--orb);text-shadow:0 0 12px var(--c)}
+.os span{color:var(--muted);font-size:15px}
+.os.rec::after{content:"ВАШ ВЫБОР";position:absolute;top:-11px;right:16px;font:700 10px/1 var(--orb);letter-spacing:.1em;color:#07040f;background:var(--c);padding:6px 9px;border-radius:99px;box-shadow:0 0 14px var(--c)}
+.steps{display:flex;flex-wrap:wrap;gap:12px 34px;margin:auto 0 0;padding:60px 0 0;list-style:none;counter-reset:s;color:var(--muted);font-size:15px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;font:700 12px var(--orb);color:var(--cyan);border:1px solid var(--cyan);box-shadow:0 0 10px rgba(25,244,255,.5)}
+.foot{margin-top:28px;font-size:12.5px;color:#7a6fa0;max-width:60ch}
+
+dialog{border:0;padding:0;background:none;color:var(--ink);width:min(440px,calc(100vw - 32px));max-width:none;overflow:visible}
+dialog::backdrop{background:rgba(5,2,12,.72);backdrop-filter:blur(8px)}
+.box{background:#0e0720;border:2px solid var(--c);border-radius:22px;padding:28px 24px 24px;box-shadow:0 0 40px var(--cg),0 0 90px var(--cg),inset 0 0 30px var(--cg);animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.box h2{font:700 22px/1.2 var(--orb);margin:0 0 6px;text-shadow:0 0 12px var(--c)}
+.box p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.x{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 26px/1 sans-serif;cursor:pointer}
+.x:hover{color:#fff;text-shadow:0 0 10px var(--c)}
+.opt{display:block;text-decoration:none;color:var(--ink);padding:16px 18px;margin-top:12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);transition:all .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--c);background:var(--cg);box-shadow:0 0 22px var(--cg);outline:none;transform:translateX(3px)}
+.opt b{display:flex;justify-content:space-between;gap:12px;font:700 16px var(--orb)}
+.opt b i{font:500 13px "Onest",sans-serif;font-style:normal;color:var(--c)}
+.opt span{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+
+.scene{position:absolute;right:6%;top:clamp(90px,16vh,170px);width:140px;height:140px;perspective:700px;pointer-events:none}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid var(--cyan);background:rgba(25,244,255,.06);box-shadow:0 0 22px rgba(25,244,255,.6),inset 0 0 24px rgba(25,244,255,.35)}
+.cube i:nth-child(2n){border-color:var(--pink);background:rgba(255,43,214,.06);box-shadow:0 0 22px rgba(255,43,214,.6),inset 0 0 24px rgba(255,43,214,.35)}
+.cube i:nth-child(1){transform:translateZ(70px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(70px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(70px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(70px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(70px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(70px)}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin:64px 0 0}
+.stats div{font:700 clamp(34px,6vw,52px)/1 var(--orb);color:#fff;text-shadow:0 0 8px var(--cyan),0 0 26px var(--cyan)}
+.stats div:nth-child(2){text-shadow:0 0 8px var(--pink),0 0 26px var(--pink)}
+.stats div:nth-child(3){text-shadow:0 0 8px var(--violet),0 0 26px var(--violet)}
+.stats span{display:block;margin-top:8px;font:400 14px "Onest",sans-serif;color:var(--muted);text-shadow:none}
+.sec{margin-top:84px}
+.sec h2{font:900 clamp(24px,4.4vw,36px)/1.2 var(--orb);margin:0 0 26px;text-shadow:0 0 18px rgba(138,61,255,.9)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.cd{position:relative;background:rgba(20,10,40,.55);border:1px solid rgba(138,61,255,.55);border-radius:18px;padding:24px;box-shadow:0 0 20px rgba(138,61,255,.18),inset 0 0 20px rgba(138,61,255,.1);backdrop-filter:blur(6px)}
+.cd .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;margin-bottom:14px;font:700 16px var(--orb);color:var(--cyan);border:1px solid var(--cyan);box-shadow:0 0 12px rgba(25,244,255,.6)}
+.cd h3{font:700 18px/1.3 var(--orb);margin:0 0 8px}
+.cd p{margin:0;color:var(--muted);font-size:15.5px}
+.cd.p h3{color:var(--pink);text-shadow:0 0 12px rgba(255,43,214,.7)}
+.cd.c h3{color:var(--cyan);text-shadow:0 0 12px rgba(25,244,255,.7)}
+details{border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+details[open]{border-color:var(--pink);box-shadow:0 0 22px rgba(255,43,214,.22)}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:400 26px var(--orb);color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+details[open] summary::after{content:"−";color:var(--pink);text-shadow:0 0 10px var(--pink)}
+summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:15.5px}
+.foot{margin-top:72px}
+
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:linear-gradient(rgba(7,4,15,.85),rgba(7,4,15,0));backdrop-filter:blur(4px)}
+.logo{font:900 20px var(--orb);color:#fff;text-decoration:none;text-shadow:0 0 10px var(--pink),0 0 24px var(--pink)}
+.burger{width:46px;height:46px;border:1px solid rgba(25,244,255,.6);border-radius:12px;background:rgba(14,7,32,.7);cursor:pointer;display:grid;place-content:center;gap:6px;box-shadow:0 0 14px rgba(25,244,255,.35)}
+.burger span{display:block;width:24px;height:3px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transition:transform .25s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.burger:focus-visible,.menu a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.veil{position:fixed;inset:0;z-index:21;background:rgba(5,2,12,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.menu{position:fixed;top:0;right:0;bottom:0;z-index:22;width:min(320px,86vw);padding:84px 24px 24px;background:#0e0720;border-left:2px solid var(--violet);box-shadow:-10px 0 50px rgba(138,61,255,.45);transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:6px;visibility:hidden}
+.menu a{display:block;padding:15px 16px;border-radius:12px;color:var(--ink);text-decoration:none;font:700 15px var(--orb);border:1px solid transparent;transition:all .15s}
+.menu a:hover{border-color:var(--cyan);background:rgba(25,244,255,.08);box-shadow:0 0 16px rgba(25,244,255,.3);text-shadow:0 0 8px var(--cyan)}
+.menu hr{border:0;height:1px;background:rgba(255,255,255,.14);margin:10px 0;width:100%}
+.menu a[data-open=linux]:hover{border-color:var(--pink);background:rgba(255,43,214,.08);box-shadow:0 0 16px rgba(255,43,214,.3);text-shadow:0 0 8px var(--pink)}
+body.mo .veil{opacity:1;pointer-events:auto}
+body.mo .menu{transform:none;visibility:visible}
+html{scroll-behavior:smooth}.sec{scroll-margin-top:80px}
+@media (max-width:900px){.scene{display:none}}
+@media (max-width:560px){.wrap{padding-top:92px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>CLauncher</h1>
-  <p class="lead">Лаунчер Minecraft для Windows и Linux. Выберите версию и скачайте.</p>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="floor"></div>
 
-  <h2>Скачать</h2>
-  <div class="list">
-    <div class="row" data-os="win">
-      <div class="name">Windows, установщик</div>
-      <div class="meta">64-бит · 28 МБ · <code>CLauncher-Setup-for-windows-x64.exe</code></div>
-      <a class="btn" href="https://www.dropbox.com/scl/fi/hoc29n20x45xdzwb1olvy/CLauncher-Setup-for-windows-x64.exe?rlkey=n46tzmhwcgpmz1w8rvdza26sj&amp;st=iunnffzi&amp;dl=1">Скачать</a>
-    </div>
-    <div class="row" data-os="win-portable">
-      <div class="name">Windows, портативная</div>
-      <div class="meta">ZIP-архив, установка не нужна · 40 МБ · <code>CLauncher-portable-for-windows.zip</code></div>
-      <a class="btn" href="https://www.dropbox.com/scl/fi/3tqbt2wj6igz8aoho6yez/CLauncher-portable-for-windows.zip?rlkey=hf982ae1dg4gqlfsnq8mhc8n2&amp;st=is5bua2b&amp;dl=1">Скачать</a>
-    </div>
-    <div class="row" data-os="linux">
-      <div class="name">Linux, портативная</div>
-      <div class="meta">ZIP-архив, установка не нужна · 76 МБ · <code>CLauncher-portable-for-linux.zip</code></div>
-      <a class="btn" href="https://www.dropbox.com/scl/fi/tcgorcqiovss2d94jra0f/CLauncher-portable-for-linux.zip?rlkey=61gyar5r9070f6tcl4iv77tnq&amp;st=yjmptihg&amp;dl=1">Скачать</a>
-    </div>
+<header class="bar">
+  <a class="logo" href="#top">CLauncher</a>
+  <button class="burger" id="bg" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<div class="veil" id="veil"></div>
+<nav class="menu" id="menu" aria-label="Меню">
+  <a href="#" data-open="win">Скачать для Windows</a>
+  <a href="#" data-open="linux">Скачать для Linux</a>
+  <hr>
+  <a href="#start">Как начать</a>
+  <a href="#faq">Вопросы и ответы</a>
+</nav>
+
+<div class="wrap" id="top">
+  <div class="scene" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <span class="tag">ЛАУНЧЕР MINECRAFT</span>
+  <h1>CLauncher</h1>
+  <p class="lead">Запускайте Minecraft легко и красиво. Выберите свою систему.</p>
+
+  <div class="pick">
+    <button class="os" data-os="win" type="button">
+      <svg viewBox="0 0 24 24" fill="#19f4ff" aria-hidden="true"><path d="M3 4.6 10.5 3.6V11H3zM11.5 3.5 21 2v9h-9.5zM3 12h7.5v7.4L3 18.4zM11.5 12H21v10l-9.5-1.5z"/></svg>
+      <div><b>Windows</b><span>Нажмите, чтобы выбрать версию</span></div>
+    </button>
+    <button class="os" data-os="linux" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="6.5" ry="8.5" fill="#ff2bd6"/><ellipse cx="12" cy="15.5" rx="4" ry="5.5" fill="#fff0fb"/><circle cx="10" cy="8.5" r="1.1" fill="#fff0fb"/><circle cx="14" cy="8.5" r="1.1" fill="#fff0fb"/><path d="M10.5 10.3h3L12 12z" fill="#ffd23d"/><ellipse cx="8.6" cy="22" rx="2.6" ry="1.2" fill="#ffd23d"/><ellipse cx="15.4" cy="22" rx="2.6" ry="1.2" fill="#ffd23d"/></svg>
+      <div><b>Linux</b><span>Нажмите, чтобы выбрать версию</span></div>
+    </button>
   </div>
 
-  <footer>Портативная версия запускается из любой папки: распакуйте архив и запустите файл CLauncher.</footer>
-</main>
+  <div class="stats">
+    <div>2<span>системы</span></div>
+    <div>1 клик<span>до скачивания</span></div>
+  </div>
+
+  <section class="sec" id="start">
+    <h2>Как начать</h2>
+    <div class="cards">
+      <div class="cd"><span class="n">1</span><h3>Выберите систему</h3><p>Нажмите на Windows или Linux выше на странице.</p></div>
+      <div class="cd"><span class="n">2</span><h3>Скачайте версию</h3><p>Выберите установщик или портативную версию, скачивание начнётся сразу.</p></div>
+      <div class="cd"><span class="n">3</span><h3>Запустите и играйте</h3><p>Установите лаунчер или распакуйте архив и откройте CLauncher.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>Вопросы и ответы</h2>
+    <details><summary>Что значит «портативная версия»?</summary><p>Это версия, которую не нужно устанавливать. Вы распаковываете архив в любую папку и запускаете лаунчер оттуда.</p></details>
+    <details><summary>Как запустить на Linux?</summary><p>Распакуйте архив, откройте папку и запустите файл CLauncher. Если он не запускается, дайте ему право на выполнение: в терминале выполните chmod +x CLauncher.</p></details>
+    <details><summary>Подойдёт ли установщик для 32-битной Windows?</summary><p>Нет, установщик рассчитан на 64-битную Windows. Это указано в названии файла: x64.</p></details>
+    <details><summary>Это официальный лаунчер Minecraft?</summary><p>Нет, CLauncher — неофициальный лаунчер. Minecraft принадлежит Mojang Synergies AB, сайт не связан с Mojang и Microsoft.</p></details>
+  </section>
+  <p class="foot">CLauncher — неофициальный лаунчер. Minecraft — торговая марка Mojang Synergies AB. Сайт не связан с Mojang и Microsoft.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="box" id="box">
+    <button class="x" type="button" aria-label="Закрыть" id="close">×</button>
+    <h2 id="dt"></h2>
+    <p>Выберите версию для скачивания</p>
+    <div id="opts"></div>
+  </div>
+</dialog>
 
 <script>
-(function () {
-  // Подсветить версию под систему посетителя
-  var ua = navigator.userAgent, key = null;
-  if (/Windows/i.test(ua)) key = "win";
-  else if (/Linux/i.test(ua) && !/Android/i.test(ua)) key = "linux";
-  if (key) {
-    var row = document.querySelector('[data-os="' + key + '"]');
-    if (row) {
-      row.classList.add("rec");
-      var b = document.createElement("span");
-      b.className = "badge"; b.textContent = "для вашей системы";
-      row.querySelector(".name").appendChild(b);
-    }
-  }
-})();
+var DATA={
+  win:{title:"Windows",c:"#19f4ff",cg:"rgba(25,244,255,.2)",opts:[
+    {n:"Установщик",d:"Обычная установка, 64-бит",s:"28 МБ",u:"https://www.dropbox.com/scl/fi/hoc29n20x45xdzwb1olvy/CLauncher-Setup-for-windows-x64.exe?rlkey=n46tzmhwcgpmz1w8rvdza26sj&st=iunnffzi&dl=1"},
+    {n:"Портативная",d:"Без установки: распакуйте ZIP и запускайте",s:"40 МБ",u:"https://www.dropbox.com/scl/fi/3tqbt2wj6igz8aoho6yez/CLauncher-portable-for-windows.zip?rlkey=hf982ae1dg4gqlfsnq8mhc8n2&st=is5bua2b&dl=1"}]},
+  linux:{title:"Linux",c:"#ff2bd6",cg:"rgba(255,43,214,.2)",opts:[
+    {n:"Портативная",d:"Без установки: распакуйте ZIP и запускайте",s:"76 МБ",u:"https://www.dropbox.com/scl/fi/tcgorcqiovss2d94jra0f/CLauncher-portable-for-linux.zip?rlkey=61gyar5r9070f6tcl4iv77tnq&st=yjmptihg&dl=1"}]}
+};
+var dlg=document.getElementById("dlg"),box=document.getElementById("box"),opts=document.getElementById("opts");
+function open(k){
+  var o=DATA[k];
+  box.style.setProperty("--c",o.c);box.style.setProperty("--cg",o.cg);
+  document.getElementById("dt").textContent=o.title;
+  opts.innerHTML="";
+  o.opts.forEach(function(v){
+    var a=document.createElement("a");a.className="opt";a.href=v.u;
+    a.innerHTML="<b></b><span></span>";
+    a.firstChild.textContent=v.n;
+    var i=document.createElement("i");i.textContent=v.s;a.firstChild.appendChild(i);
+    a.lastChild.textContent=v.d;
+    a.addEventListener("click",function(){setTimeout(function(){dlg.close()},300)});
+    opts.appendChild(a);
+  });
+  dlg.showModal();
+}
+document.querySelectorAll(".os").forEach(function(b){b.addEventListener("click",function(){open(b.dataset.os)})});
+document.getElementById("close").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+var bg=document.getElementById("bg");
+function menu(on){document.body.classList.toggle("mo",on);bg.setAttribute("aria-expanded",on)}
+bg.addEventListener("click",function(){menu(!document.body.classList.contains("mo"))});
+document.getElementById("veil").addEventListener("click",function(){menu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
+document.querySelectorAll(".menu a").forEach(function(a){a.addEventListener("click",function(e){
+  menu(false);
+  if(a.dataset.open){e.preventDefault();open(a.dataset.open)}
+})});
+
+var ua=navigator.userAgent,k=/Windows/i.test(ua)?"win":(/Linux/i.test(ua)&&!/Android/i.test(ua)?"linux":null);
+if(k)document.querySelector('.os[data-os="'+k+'"]').classList.add("rec");
 </script>
 </body>
 </html>
